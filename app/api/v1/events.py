@@ -20,13 +20,19 @@ async def write_event(body: EventCreate):
 
 
 @router.get("/events/", tags=["events"])
-async def read_events() -> list[EventPublic]:
-    """Return all events, soonest first, each with its location embedded."""
+async def read_events(include_inactive: bool = False) -> list[EventPublic]:
+    """Return events, soonest first, each with its location embedded.
+
+    Events no longer listed by their source are left out unless
+    include_inactive is true.
+    """
     statement = (
         select(Event)
         .options(selectinload(Event.location))
         .order_by(Event.start_date)
     )
+    if not include_inactive:
+        statement = statement.where(Event.is_active)
     with Session(engine) as session:
         return session.exec(statement).all()
 
@@ -49,7 +55,9 @@ JSON Response Template
         "address": "<address>",
         "city": "<city>",
         "state": "<state>",
-        "zip": "<zip_code>"
+        "zip": "<zip_code>",
+        "latitude": <latitude or null>,
+        "longitude": <longitude or null>
     }
 }
 """
