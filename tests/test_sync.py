@@ -59,6 +59,24 @@ def test_resync_updates_instead_of_duplicating(client):
     assert events[0]["name"] == "Renamed"
 
 
+def test_sync_stores_event_details(client):
+    details = {
+        "subcategory": "vegas",
+        "description": "Season ends with a trip to Las Vegas.",
+        "image_url": "https://example.com/league.jpg",
+        "registration_url": "https://example.com/join",
+    }
+    sync(client, [make_event("a", **details)])
+
+    sync(client, [make_event("a", **{**details, "subcategory": "senior"})])
+
+    event = all_events(client)[0]
+    assert event["subcategory"] == "senior"
+    assert event["description"] == details["description"]
+    assert event["image_url"] == details["image_url"]
+    assert event["registration_url"] == details["registration_url"]
+
+
 def test_missing_event_is_marked_inactive(client):
     sync(client, [make_event("a"), make_event("b")])
 

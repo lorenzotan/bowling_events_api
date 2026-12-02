@@ -48,6 +48,10 @@ class EventBase(SQLModel):
     game_day: str | None = None
     game_time: time | None = None
     registration_url: str | None = None
+    # The source's finer type, e.g. "casual", "vegas", "senior".
+    subcategory: str | None = None
+    description: str | None = Field(default=None, sa_type=sa.Text)
+    image_url: str | None = None
     location_id: int | None = Field(default=None, foreign_key="location.id")
 
 

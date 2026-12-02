@@ -48,6 +48,9 @@ JSON Response Template
     "game_day": "<game_day>",
     "game_time": "<game_time>",
     "registration_url": "<url>",
+    "subcategory": "<subcategory or null>",
+    "description": "<description or null>",
+    "image_url": "<image url or null>",
     "location_id": "<location_id>",
     "location": {
         "id": "<location_id>",
