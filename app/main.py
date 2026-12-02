@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import events, locations
+from app.api.v1 import events, locations, sync
 
 app = FastAPI()
 
@@ -21,3 +21,4 @@ async def root():
 
 app.include_router(events.router)
 app.include_router(locations.router)
+app.include_router(sync.router)

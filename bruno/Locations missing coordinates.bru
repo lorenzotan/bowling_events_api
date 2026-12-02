@@ -1,0 +1,15 @@
+meta {
+  name: Locations missing coordinates
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/v1/locations/?missing_coordinates=true
+  body: none
+  auth: inherit
+}
+
+params:query {
+  missing_coordinates: true
+}

@@ -1,0 +1,18 @@
+meta {
+  name: Set location coordinates
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{url}}/api/v1/locations/1
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "latitude": 33.8303,
+    "longitude": -118.1386
+  }
+}
